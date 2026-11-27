@@ -43,6 +43,9 @@ class FeedbackService(BaseModuleService):
                 return None, f"{self.ENTITY} {entry_id} 已是已签收状态，无需重复签收"
             if entry.get("status") == "已办结":
                 return None, f"{self.ENTITY} {entry_id} 已办结，不可再签收"
+            # 补课改课后待办会转入“冲突待选择”，未选材料时不允许签收
+            if entry.get("adoptedEvidence") is not None and not entry.get("adoptedEvidence"):
+                return None, f"{self.ENTITY} {entry_id} 尚未采用观摩证据，不可签收"
 
         # 退回重提：已签收后不能退回
         if action == "退回重提":
@@ -54,4 +57,13 @@ class FeedbackService(BaseModuleService):
             if entry.get("status") != "已签收":
                 return None, f"{self.ENTITY} {entry_id} 必须先签收反馈，才能确认办结"
 
-        return super().run_action(entry_id, action)
+        result_entry, message = super().run_action(entry_id, action)
+
+        # 签收时冻结当时采用的场次和证据：后续补课或改课不改变已签收反馈的指向。
+        if result_entry and action == "签收反馈":
+            entry["signedSessionId"] = entry.get("adoptedSessionId")
+            entry["signedSessionKey"] = entry.get("sessionKey", "")
+            entry["signedEvidence"] = list(entry.get("adoptedEvidence") or [])
+            entry["signedAt"] = "签收时采用"
+
+        return result_entry, message

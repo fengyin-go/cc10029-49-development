@@ -4,19 +4,29 @@
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from typing import Any
 
 from app.seed import SEED_ROWS
+from app.seed_evidence import AUXILIARY_TABLES, EVIDENCE_SEED_ROWS
 
 
 class Store:
     def __init__(self) -> None:
         self._tables: dict[str, list[dict[str, Any]]] = {
-            name: [dict(row) for row in rows] for name, rows in SEED_ROWS.items()
+            name: deepcopy(rows) for name, rows in SEED_ROWS.items()
         }
+        # 观摩取证的辅助表合入同一个仓库；它们不是独立业务模块，不进概览统计。
+        for name, rows in EVIDENCE_SEED_ROWS.items():
+            target = self._tables.setdefault(name, [])
+            existing_ids = {int(row.get("id", 0)) for row in target}
+            target.extend(deepcopy(row) for row in rows if int(row.get("id", 0)) not in existing_ids)
 
     def module_names(self) -> list[str]:
-        return sorted(self._tables)
+        return sorted(name for name in self._tables if name not in AUXILIARY_TABLES)
+
+    def auxiliary_names(self) -> list[str]:
+        return sorted(AUXILIARY_TABLES)
 
     def rows(self, module: str) -> list[dict[str, Any]]:
         return self._tables.setdefault(module, [])

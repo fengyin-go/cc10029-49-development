@@ -70,3 +70,25 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+/* 原课/补课取证工作表 */
+.day-block { margin-bottom: 16px; }
+.day-title { font-size: 15px; margin: 0 0 8px; }
+.day-count { color: var(--muted); font-size: 12px; font-weight: normal; margin-left: 8px; }
+.session-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+.session-head { display: flex; justify-content: space-between; align-items: flex-start; }
+.session-meta { color: var(--muted); font-size: 12px; margin-left: 8px; }
+.session-sub { color: var(--muted); font-size: 12px; margin: 4px 0; }
+.tag { border-radius: 4px; font-size: 12px; padding: 2px 8px; }
+.tag-original { background: #e0edff; color: #1f6feb; }
+.tag-makeup { background: #fff1d6; color: #b45309; }
+.makeup-note { margin: 8px 0; padding: 8px; background: #fffaf0; border-left: 3px solid #f59e0b; font-size: 12px; }
+.evidence-table { margin: 8px 0; }
+.conflict-note { color: #b42318; font-size: 12px; display: block; margin-top: 2px; }
+.adopted-tag { color: var(--brand); font-size: 11px; margin-left: 4px; }
+.session-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.inline-input { border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; width: 130px; font-size: 12px; }
+.todo-banner { margin-top: 8px; padding: 8px; background: #f1f5ff; border-radius: 6px; font-size: 12px; }
+.guide-panel { background: #fff; border: 1px solid var(--brand); border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+.conflict-box { background: #fff5f5; border: 1px solid #f3b4ad; border-radius: 8px; padding: 12px; margin: 8px 0; }
+.conflict-title { color: #b42318; font-weight: 600; margin: 0 0 6px; }
+.conflict-box ul { margin: 0 0 8px; padding-left: 18px; font-size: 12px; color: #7a271a; }
